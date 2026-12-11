@@ -70,15 +70,15 @@ export default function ContactCloud() {
           }
         }}>
         <button type="button" className={styles.close} onClick={() => dialogRef.current?.close()} aria-label="Close contact form"><X size={22} /></button>
-        <p className={styles.eyebrow}>A good idea starts with hello</p>
+        <p className={styles.eyebrow}>Contact</p>
         <h2 id="form-title">Let&rsquo;s work <em>together.</em></h2>
-        <p id="form-intro" className={styles.intro}>Tell me a little about you and what you have in mind.</p>
+        <p id="form-intro" className={styles.intro}>Describe your project or leave a question.</p>
         <form onSubmit={createDraft}>
           <div className={styles.fields}>
             <label htmlFor="contact-name">Your name<input autoFocus id="contact-name" name="name" autoComplete="name" required maxLength={100} pattern=".*\S.*" placeholder="Your name" /></label>
             <label htmlFor="contact-email">Email address<input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label>
           </div>
-          <label htmlFor="contact-message">What are you thinking?<textarea id="contact-message" name="message" required minLength={10} maxLength={1500} rows={4} placeholder="A project, a collaboration, or an idea you'd like to explore..." /></label>
+          <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" required minLength={10} maxLength={1500} rows={4} placeholder="What do you need built? Include a timeline if you have one." /></label>
           <p className={styles.hint}>This opens a draft in your email app. Review it and send it when you&rsquo;re ready.</p>
           <button type="submit" className={styles.submit}>Continue in email <ArrowUpRight size={20} aria-hidden="true" /></button>
           {draftOpened && <p role="status" className={styles.status}>Your email app should open with your message. Nothing has been sent yet. If it doesn&rsquo;t open, email <a href={`mailto:${site.email}`}>{site.email}</a> directly.</p>}

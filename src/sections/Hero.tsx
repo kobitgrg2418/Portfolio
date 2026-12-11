@@ -44,7 +44,7 @@ export default function Hero() {
       </motion.div>
       <div className={styles.roles}>
         <span>Full Stack Developer</span>
-        <span>Real-life Artist</span>
+        <span>Artist</span>
       </div>
       <div className={styles.cue}>
         <span className="eyebrow">Scroll</span>

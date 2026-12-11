@@ -6,9 +6,9 @@ import SmoothScrollProvider from '@/scroll/SmoothScrollProvider'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Kobit Gurung — Creative Developer',
-  description: 'Portfolio of Kobit Gurung, an Information Technology student and creative developer from Pokhara, Nepal.',
-  openGraph: { title: 'Kobit Gurung — Creative Developer', description: 'Quiet interfaces, careful motion.', type: 'website' },
+  title: 'Kobit Gurung — Web Developer & Artist',
+  description: 'Web projects and artwork by Kobit Gurung, a developer and Information Technology student in Pokhara, Nepal.',
+  openGraph: { title: 'Kobit Gurung — Web Developer & Artist', description: 'Web projects and artwork by Kobit Gurung in Pokhara, Nepal.', type: 'website' },
 }
 export const viewport: Viewport = { themeColor: '#FFFFFF' }
 

@@ -1,10 +1,10 @@
 ﻿'use client'
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Code2, Palette, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Code2, Palette, Layers } from 'lucide-react'
 import { timeline } from '@/content'
 import styles from './Timeline.module.css'
 
-const icons = [BookOpen, Palette, Code2, Sparkles]
+const icons = [BookOpen, Palette, Code2, Layers]
 const number = (index: number) => String(index + 1).padStart(2, '0')
 
 export default function Timeline() {
@@ -30,16 +30,16 @@ export default function Timeline() {
       <div className={styles.inner}>
         <div className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>03 / The journey</p>
-            <h2 id="timeline-title" className={styles.title}>Always a<br /><em>work in progress.</em></h2>
+            <p className={styles.eyebrow}>03 / Background</p>
+            <h2 id="timeline-title" className={styles.title}>Studies <em>&amp; work.</em></h2>
           </div>
-          <p className={styles.intro}>A little learning. A lot of making.<br />Follow the chapters that shape my work.</p>
+          <p className={styles.intro}>My education, art practice,<br />projects, and tools.</p>
         </div>
 
         <div className={styles.explorer}>
           <div className={styles.sidebar}>
-            <p className={styles.indexLabel}>Field notes / 01—04</p>
-            <div className={styles.tabs} role="tablist" aria-label="Journey chapters">
+            <p className={styles.indexLabel}>Background / 01–04</p>
+            <div className={styles.tabs} role="tablist" aria-label="Background topics">
               {timeline.map((entry, index) => (
                 <button key={entry.label} ref={(el) => { tabs.current[index] = el }}
                   id={`chapter-tab-${index}`} role="tab" type="button"
@@ -52,7 +52,6 @@ export default function Timeline() {
                 </button>
               ))}
             </div>
-            <p className={styles.sidebarNote}><span /> Still curious. Still creating.</p>
           </div>
 
           <div className={styles.detail}>
@@ -62,7 +61,7 @@ export default function Timeline() {
                 {active === index && <div className={styles.chapter} key={active}>
                   <div className={styles.art} data-chapter={active} aria-hidden="true">
                     <div className={styles.artGrid} />
-                    <span className={styles.artLabel}>Notes on becoming</span>
+                    <span className={styles.artLabel}>{chapter.date}</span>
                     <span className={styles.artNumber}>{number(active)}</span>
                     <svg className={styles.orbits} viewBox="0 0 400 240" fill="none">
                       <ellipse cx="200" cy="120" rx="130" ry="64" transform="rotate(-28 200 120)" />
@@ -88,10 +87,10 @@ export default function Timeline() {
             <div className={styles.controls}>
               <span className={styles.counter}><strong>{number(active)}</strong> / {String(timeline.length).padStart(2, '0')}</span>
               <div className={styles.progress} aria-hidden="true"><span style={{ width: `${((active + 1) / timeline.length) * 100}%` }} /></div>
-              <button type="button" aria-label="Previous chapter" disabled={active === 0} onClick={() => setActive(active - 1)}><ArrowLeft size={18} /></button>
-              <button type="button" aria-label="Next chapter" disabled={active === timeline.length - 1} onClick={() => setActive(active + 1)}><ArrowRight size={18} /></button>
+              <button type="button" aria-label="Previous topic" disabled={active === 0} onClick={() => setActive(active - 1)}><ArrowLeft size={18} /></button>
+              <button type="button" aria-label="Next topic" disabled={active === timeline.length - 1} onClick={() => setActive(active + 1)}><ArrowRight size={18} /></button>
             </div>
-            <span className="sr" role="status">Chapter {active + 1}: {chapter.label}</span>
+            <span className="sr" role="status">Topic {active + 1}: {chapter.label}</span>
           </div>
         </div>
       </div>

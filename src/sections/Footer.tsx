@@ -27,8 +27,8 @@ export default function Footer() {
       <div className={styles.inner}>
         <Reveal>
           <p className={styles.eyebrow}>04 / Get in touch</p>
-          <h2 id="contact-title" className={styles.title}>Let&rsquo;s make<br /><em>something meaningful.</em></h2>
-          <p className={styles.intro}>Have a project in mind, a creative idea, or just want to say hello? I&rsquo;d love to hear from you.</p>
+          <h2 id="contact-title" className={styles.title}>Have a project<br /><em>in mind?</em></h2>
+          <p className={styles.intro}>Email me with what you need, your timeline, and any references.</p>
           <a className={styles.mail} href={`mailto:${site.email}`}>
             <span>{site.email}</span><ArrowUpRight size={24} strokeWidth={1.5} aria-hidden="true" />
           </a>
@@ -37,7 +37,7 @@ export default function Footer() {
         <div className={styles.details}>
           <div className={styles.identity}>
             <a href="#hero" onClick={go('hero')} className={styles.name}>{site.name}</a>
-            <p>Developer by craft.<br />Artist at heart.</p>
+            <p>Web developer and artist.</p>
             <span className={styles.location}><span aria-hidden="true" />Based in Pokhara, Nepal</span>
           </div>
           <nav aria-label="Footer navigation">

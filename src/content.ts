@@ -10,27 +10,22 @@ export const site = {
   eyebrow: 'Pokhara, Nepal',
   role: 'Full-Stack Developer · Django & Next.js',
   tagline: '',
-  roleLine: 'I bring an artistic eye for composition and creativity to every project, crafting visually engaging frontends and immersive web experiences.',
+  roleLine: 'I design and build websites with Next.js and Django. My art practice shapes how I use color, composition, and motion.',
   email: 'kobitgrg22@gmail.com',
   nav: [
     { id: 'about', label: 'About' },
     { id: 'projects', label: 'Work' },
-    { id: 'timeline', label: 'Journey' },
+    { id: 'timeline', label: 'Background' },
     { id: 'contact', label: 'Contact' },
   ],
 }
 
 export const about = {
-  title: 'A student-builder turning curiosity into shipped software.',
+  title: 'Developer, artist, and IT student.',
   paragraphs: [
-    'I am a Full Stack Developer and real-life artist based in Pokhara. My specialty is creating visually appealing frontends and immersive, interactive experiences that make websites feel alive.',
-    'I bring an artistic eye for composition, color, and detail to the web, combining thoughtful design with responsive interfaces, purposeful animation, and engaging interactions.',
-    'Working with Next.js and Django, I connect those experiences to reliable backend systems and REST APIs to build complete, useful digital products.',
-  ],
-  stats: [
-    { value: '1', label: 'AI product in beta' },
-    { value: '15+', label: 'Tools & frameworks' },
-    { value: '∞', label: 'Curiosity loops' },
+    'I live in Pokhara and study Information Technology at Pokhara Informatics College. I also make art and build websites.',
+    'I pay attention to how a page is composed: the spacing, colors, images, and how things move as you scroll.',
+    'I use Next.js for the frontend and Django for backend systems and REST APIs. My projects include storefronts, dashboards, and gallery websites.',
   ],
 }
 
@@ -66,18 +61,18 @@ export type Project = {
   video: string; poster: string; href?: string
 }
 export const projects: Project[] = [
-  { slug: 'orhanza', title: 'Orhanza', blurb: 'Bespoke tailoring storefront with a scroll-driven hero and a selected-pieces carousel.', tags: ['Next.js', 'Brand site', 'E-commerce UI'], video: '/media/orhanza.mp4', poster: '/media/orhanza.jpg' },
+  { slug: 'orhanza', title: 'Orhanza', blurb: 'A tailoring storefront with scroll animations and a clothing carousel.', tags: ['Next.js', 'Brand site', 'E-commerce UI'], video: '/media/orhanza.mp4', poster: '/media/orhanza.jpg' },
   { slug: 'routineos', title: 'RoutineOS', blurb: 'Personal dashboard for priorities, calendar, workload and weekly review.', tags: ['Dashboard', 'Productivity', 'UI design'], video: '/media/routineos.mp4', poster: '/media/routineos.jpg' },
-  { slug: 'sajawat', title: 'Sajawat Interiors', blurb: 'Calm, image-led site for an interior design studio.', tags: ['Website', 'Interior design'], video: '/media/sajawat.mp4', poster: '/media/sajawat.jpg' },
+  { slug: 'sajawat', title: 'Sajawat Interiors', blurb: 'A website for an interior design studio, featuring photographs of its work.', tags: ['Website', 'Interior design'], video: '/media/sajawat.mp4', poster: '/media/sajawat.jpg' },
   { slug: 'ghost-villa', title: "G'Host Villa", blurb: 'One-page site for a Sarangkot stay with rooms, menu and WhatsApp booking.', tags: ['Next.js', 'Hospitality', 'WhatsApp booking'], video: '/media/ghost-villa.mp4', poster: '/media/ghost-villa.jpg' },
-  { slug: 'duluwa-art', title: 'Duluwa Art', blurb: 'Gallery storefront for Himalayan watercolour work, with series and a shop grid.', tags: ['Website', 'Gallery', 'Shop'], video: '/media/duluwa-art.mp4', poster: '/media/duluwa-art.jpg' },
+  { slug: 'duluwa-art', title: 'Duluwa Art', blurb: 'A gallery and shop for Himalayan watercolour paintings, organized by series.', tags: ['Website', 'Gallery', 'Shop'], video: '/media/duluwa-art.mp4', poster: '/media/duluwa-art.jpg' },
 ]
 
 export const timeline = [
-  { date: '2024 ? Present', label: 'Learning', title: 'Building the foundation.', body: 'Studying for a Bachelor of Information Technology at Pokhara Informatics College, affiliated with London Metropolitan University.', note: 'Pokhara Informatics College', tags: ['BIT', 'Technology', 'Curiosity'] },
-  { date: 'Ongoing', label: 'Creating', title: 'An artist?s eye. A developer?s mindset.', body: 'Bringing composition, color, and attention to detail from art into the web. Exploring how thoughtful design and purposeful motion can make digital experiences feel alive.', note: 'Art meets interaction', tags: ['Composition', 'Color', 'Motion'] },
-  { date: 'Selected work', label: 'Building', title: 'Ideas become experiences.', body: 'From storefronts and personal dashboards to an art gallery and a hospitality website, each project is a place to bring design and development together.', note: 'Explore the projects above', tags: ['Next.js', 'Django', 'Web experiences'] },
-  { date: 'Looking ahead', label: 'Exploring', title: 'The next chapter is open.', body: 'Continuing to learn, experiment, and bring an artistic perspective to useful digital products. There is always another idea worth exploring.', note: 'A work in progress', tags: ['Experimentation', 'Creativity', 'Growth'] },
+  { date: '2024 - Present', label: 'Studies', title: 'Bachelor of Information Technology', body: 'I study at Pokhara Informatics College, affiliated with London Metropolitan University.', note: 'Pokhara, Nepal', tags: ['BIT', 'Information Technology'] },
+  { date: 'Art practice', label: 'Art', title: 'Composition and color', body: 'I make art alongside my development work. That practice influences how I arrange text, choose colors, and use images on a website.', note: 'Art and web design', tags: ['Composition', 'Color', 'Layout'] },
+  { date: 'Selected work', label: 'Projects', title: 'Websites and applications', body: 'Orhanza is a tailoring storefront. RoutineOS is a personal dashboard. Other projects include an interior design site, a hospitality site, and an art gallery.', note: 'See the Work section for previews', tags: ['Storefronts', 'Dashboards', 'Galleries'] },
+  { date: 'Development', label: 'Stack', title: 'Next.js and Django', body: 'I build frontends with Next.js and React, and backend systems with Django. I use Three.js and GSAP for 3D scenes and scroll animations.', note: 'See the About section for the full stack', tags: ['Next.js', 'Django', 'Three.js'] },
 ]
 
 export const socials = [
