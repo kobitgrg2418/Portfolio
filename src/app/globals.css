@@ -1,0 +1,27 @@
+:root {
+  --white: #ffffff; --off-white: #f5f5f7; --black: #000000; --near-black: #0a0a0a;
+  --text: #1d1d1f; --grey: #86868b; --border: #d2d2d7; --surface: #e8e8ed; --grey-dark: #424245;
+  --crimson: #9b0f2a; --crimson-hover: #7a0b21; --crimson-on-dark: #c8223f;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: -apple-system, "SF Pro Display", "SF Pro Text", var(--font-inter, system-ui), system-ui, sans-serif;
+  --pad-y: clamp(112px, 18vh, 224px);
+  --gutter: clamp(24px, 4vw, 48px);
+  --max: 1120px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; font-family: var(--font); color: var(--text); background: var(--white); font-size: 20px; line-height: 1.47; font-weight: 400; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
+[data-theme="dark"] :focus-visible, .dark :focus-visible { outline-color: var(--crimson-on-dark); }
+.container { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); font-weight: 400; }
+.sectionTitle { font-size: clamp(40px, 6vw, 96px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.robot-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 1.2s var(--ease); }
+.robot-canvas[data-gesture="point"] { z-index: 3; }

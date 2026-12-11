@@ -1,0 +1,21 @@
+﻿.hero { background: var(--hero-bg, #fff); position: relative; min-height: 100svh; display: flex; align-items: flex-start; padding: clamp(140px, 24vh, 240px) 0 110px; }
+.inner { position: relative; z-index: 2; width: 100%; max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 48px; align-items: start; }
+.left { display: flex; flex-direction: column; gap: 20px; pointer-events: none; }
+.name { font-size: clamp(80px, 12vw, 200px); font-weight: 500; letter-spacing: -0.075em; line-height: .88; color: #111; }
+.line { display: block; }
+.right { display: flex; flex-direction: column; gap: 24px; padding-top: 6px; }
+.blockTop, .blockBottom { padding: 0; }
+.blockTop p { font-size: clamp(20px, 1.6vw, 26px); font-weight: 400; line-height: 1.4; letter-spacing: -.025em; }
+.dot { display: none; }
+.role { font-size: 17px; font-weight: 500; line-height: 1.4; color: var(--text); }
+.line2 { margin: 12px 0 24px; font-size: 16px; color: #616166; line-height: 1.5; }
+.pill { display: inline-block; border-radius: 999px; padding: 12px 22px; font-size: 14px; background: var(--text); color: #fff; transition: background .3s var(--ease); }
+.pill:hover { background: var(--crimson); }
+.roles { position: absolute; z-index: 2; left: 0; right: 0; bottom: 32px; max-width: 1800px; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: flex-end; justify-content: space-between; gap: 100px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.roles span:last-child { text-align: right; }
+.cue { position: absolute; z-index: 2; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cueLine { position: relative; width: 1px; height: 38px; background: var(--border); }
+.cueFill { position: absolute; inset: 0; background: var(--crimson); transform: scaleY(0); transform-origin: top; }
+@media (max-width: 600px) { .roles { font-size: 10px; gap: 72px; } .roles span { max-width: 110px; } .cue .eyebrow { font-size: 10px; } }
+@media (max-width: 1023px) { .inner { grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; } }
+@media (max-width: 767px) { .hero { padding-top: 110px; } .inner { grid-template-columns: 1fr; gap: 32px; } .name { font-size: clamp(76px, 20vw, 140px); } .right { margin-top: 40vh; max-width: 420px; } }

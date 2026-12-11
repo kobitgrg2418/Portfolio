@@ -1,0 +1,16 @@
+.about { padding: var(--pad-y) 0; }
+.inner { position: relative; z-index: 2; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-direction: column; gap: 24px; }
+.text { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 24px; }
+.text p { font-size: 20px; color: var(--grey); max-width: 60ch; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 48px 0 0; padding-top: 32px; border-top: 1px solid var(--border); }
+.stat { display: flex; flex-direction: column-reverse; gap: 4px; }
+.stat dd { margin: 0; font-size: clamp(32px, 4vw, 56px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+.stat dt { font-size: 14px; color: var(--grey); }
+.stackLabel { margin-top: clamp(64px, 12vh, 128px); margin-bottom: 8px; }
+.about > :global(div:last-child) { position: relative; z-index: 2; }
+@media (max-width: 767px) { .text { grid-template-columns: 1fr; gap: 20px; } .text p { font-size: 18px; } }
+.about { background: #fff; color: #1d1d1f; --stack-surface: #fafafa; --stack-hover: #f4edf0; }
+.text p { color: #616166; }
+.stackLabel { margin-top: 56px; margin-bottom: 16px; }
+:global(html[data-theme="dark"]) .about { background: #000; color: #f5f5f7; --border: #38383d; --stack-surface: #111113; --stack-hover: #21171c; }
+:global(html[data-theme="dark"]) .text p { color: #b7b7be; }
