@@ -9,6 +9,14 @@ npm run build && npm start
 The robot loads from `public/models/kobit.glb`. If it is missing or fails to load, a built-in
 procedural robot is used, so the page always works.
 
+## Cloudflare Workers deployment
+The Cloudflare Worker is named `portfolio`. Keep the `name` in `package.json` aligned with
+that Worker name: OpenNext's automatic configuration derives its Worker name and
+`WORKER_SELF_REFERENCE` service from the package name. A mismatch causes deployment
+error 10143 because the self-reference points to a different, nonexistent Worker.
+If adding a Wrangler configuration later, set both `name` and the
+`WORKER_SELF_REFERENCE` service's `service` value to `portfolio`.
+
 ## Edit content
 Everything lives in `src/content.ts`: name, role, email, about text and stats, tech stack, projects
 (videos in `public/media/`), timeline entries and socials. Replace `hello@example.com` and the `YYYY` entries.
