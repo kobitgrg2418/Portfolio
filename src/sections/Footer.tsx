@@ -5,6 +5,7 @@ import { site, socials } from '@/content'
 import Reveal from '@/components/Reveal'
 import { useLenis } from '@/scroll/SmoothScrollProvider'
 import styles from './Footer.module.css'
+import ContactCloud from '@/components/ContactCloud'
 
 export default function Footer() {
   const lenis = useLenis()
@@ -65,6 +66,7 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <a href="#hero" onClick={go('hero')} className={styles.top}>Back to top<ArrowUp size={16} aria-hidden="true" /></a>
         </div>
+        <ContactCloud />
       </div>
     </footer>
   )
