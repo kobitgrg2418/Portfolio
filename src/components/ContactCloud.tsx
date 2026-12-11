@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { site } from '@/content'
 import { useLenis } from '@/scroll/SmoothScrollProvider'
+import Cloud3D from './Cloud3D'
 import styles from './ContactCloud.module.css'
 
 export default function ContactCloud() {
@@ -11,6 +12,8 @@ export default function ContactCloud() {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
   const [draftOpened, setDraftOpened] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [pointer, setPointer] = useState({ x: 0, y: 0 })
   const lenis = useLenis()
 
   useEffect(() => {
@@ -46,13 +49,18 @@ export default function ContactCloud() {
   return (
     <div className={styles.wrap}>
       <button ref={triggerRef} type="button" className={styles.cloud} onClick={showForm}
+        onPointerEnter={() => setHovered(true)}
+        onPointerLeave={() => { setHovered(false); setPointer({ x: 0, y: 0 }) }}
+        onPointerMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect()
+          setPointer({
+            x: ((e.clientX - rect.left) / rect.width) * 2 - 1,
+            y: 1 - ((e.clientY - rect.top) / rect.height) * 2,
+          })
+        }}
         aria-label="Let's work together. Click me to open the contact form."
         aria-haspopup="dialog" aria-controls="contact-form-dialog" aria-expanded={open}>
-        <svg className={styles.shape} viewBox="0 0 400 240" aria-hidden="true">
-          <path d="M78 195C40 195 18 173 18 143C18 113 41 90 70 88C68 54 95 30 126 34C147 3 196 6 217 31C250 10 293 26 302 57C337 51 364 77 360 109C385 120 389 149 372 170C362 186 344 195 320 195Z" />
-          <ellipse cx="92" cy="216" rx="13" ry="9" />
-          <ellipse cx="64" cy="232" rx="6" ry="4" />
-        </svg>
+        <Cloud3D className={styles.shape} hovered={hovered} pointer={pointer} />
         <span className={styles.sequence} aria-hidden="true">
           <span className={styles.first}>Let&rsquo;s work<br /><em>together.</em></span>
           <span className={styles.second}>Click me <ArrowUpRight size={30} strokeWidth={1.5} /></span>

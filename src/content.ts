@@ -1,6 +1,6 @@
 import {
   siTailwindcss, siVercel, siTypescript, siFramer, siMongodb, siPostgresql, siNextdotjs, siSupabase, siJavascript, siReact, siOpenjdk, siFlutter,
-  siCloudflare, siThreedotjs, siGsap, siGithub, siInstagram,
+  siCloudflare, siThreedotjs, siGsap, siGithub, siInstagram, siFastapi,
 } from 'simple-icons'
 
 export const site = {
@@ -46,6 +46,8 @@ export const stackGroups: { title: string; items: StackItem[] }[] = [
   ] },
   { title: 'Databases & Backend', items: [
     { name: 'Django', color: '#092E20', path: 'M0 2h6v4h5V2h6v16c0 3-2 4-5 4H5v-4h6v-2H6c-4 0-6-2-6-6V2zm6 8c0 2 1 3 3 3h2V9H6v1z' },
+    { name: 'FastAPI', color: '#009688', path: siFastapi.path },
+    { name: 'REST API', color: 'currentColor', path: 'M12 2a3 3 0 0 1 3 3c0 .9-.4 1.7-1 2.2v2.1l3.6 2.1c.6-.5 1.4-.8 2.2-.8a3 3 0 1 1-3 3c0-.3 0-.5.1-.8L13 11.6v4.6c.6.5 1 1.3 1 2.2a3 3 0 1 1-4 0c0-.9.4-1.7 1-2.2v-4.6l-3.9 2.2c.1.3.1.5.1.8a3 3 0 1 1-3-3c.8 0 1.6.3 2.2.8L10 9.3V7.2c-.6-.5-1-1.3-1-2.2a3 3 0 0 1 3-3z' },
     { name: 'MongoDB', color: '#47A248', path: siMongodb.path },
     { name: 'PostgreSQL', color: '#4169E1', path: siPostgresql.path },
     { name: 'Supabase', color: '#3ECF8E', path: siSupabase.path },
@@ -71,9 +73,6 @@ export const projects: Project[] = [
 export const timeline = [
   { date: '2024 - Present', label: 'Studies', title: 'Bachelor of Information Technology', body: 'I study at Pokhara Informatics College, affiliated with London Metropolitan University.', note: 'Pokhara, Nepal', tags: ['BIT', 'Information Technology'] },
   { date: 'Sep 22 - Present', label: 'Internship', title: 'Full Stack Developer Intern', body: 'I joined Everacy Tech as a full stack developer intern.', note: 'Everacy Tech', tags: ['Everacy Tech', 'Full Stack Development', 'Internship'] },
-  { date: 'Art practice', label: 'Art', title: 'Composition and color', body: 'I make art alongside my development work. That practice influences how I arrange text, choose colors, and use images on a website.', note: 'Art and web design', tags: ['Composition', 'Color', 'Layout'] },
-  { date: 'Selected work', label: 'Projects', title: 'Websites and applications', body: 'Orhanza is a tailoring storefront. RoutineOS is a personal dashboard. Other projects include an interior design site, a hospitality site, and an art gallery.', note: 'See the Work section for previews', tags: ['Storefronts', 'Dashboards', 'Galleries'] },
-  { date: 'Development', label: 'Stack', title: 'Next.js and Django', body: 'I build frontends with Next.js and React, and backend systems with Django. I use Three.js and GSAP for 3D scenes and scroll animations.', note: 'See the About section for the full stack', tags: ['Next.js', 'Django', 'Three.js'] },
 ]
 
 export const socials = [

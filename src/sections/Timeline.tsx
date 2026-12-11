@@ -9,7 +9,7 @@ export default function Timeline() {
         <header className={styles.heading}>
           <p className={styles.eyebrow}>03 / Background</p>
           <h2 id="timeline-title">Studies<br />&amp; work.</h2>
-          <p className={styles.intro}>My education, art practice, projects, and the tools I use.</p>
+          <p className={styles.intro}>My education and work experience.</p>
           <p className={styles.range}>2024 &mdash; Present</p>
           <span className={styles.hint}>Scroll to follow <span aria-hidden="true">&darr;</span></span>
         </header>

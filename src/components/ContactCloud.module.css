@@ -1,11 +1,10 @@
-.wrap { display: flex; justify-content: center; padding: 56px 0 16px; }
-.cloud { position: relative; display: block; width: min(100%, 400px); aspect-ratio: 400 / 240; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; transition: transform .35s var(--ease); }
+.wrap { display: flex; justify-content: flex-end; padding: 48px 0 36px; }
+.cloud { position: relative; display: block; width: min(100%, 420px); aspect-ratio: 400 / 260; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; transition: transform .35s var(--ease); }
 .cloud:hover { transform: translateY(-4px); }
 .cloud:active { transform: scale(.97); }
 .cloud:focus-visible { outline: 2px solid var(--crimson-on-dark); outline-offset: 8px; border-radius: 45%; }
-.shape { width: 100%; height: 100%; overflow: visible; fill: var(--white); filter: drop-shadow(0 10px 28px #00000020); transition: fill .3s; }
-.cloud:hover .shape { fill: var(--off-white); }
-.sequence { position: absolute; inset: 15% 10% 25%; display: grid; place-items: center; }
+.shape { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 14px 32px #00000038); }
+.sequence { position: absolute; inset: 12% 14% 30%; display: grid; place-items: center; pointer-events: none; z-index: 2; }
 .first, .second { grid-area: 1 / 1; font-size: clamp(25px, 5vw, 34px); line-height: 1.1; font-weight: 500; letter-spacing: -.04em; }
 .first em { font: inherit; color: var(--crimson); }
 .second { display: flex; align-items: center; gap: 10px; color: var(--crimson); }
@@ -33,7 +32,8 @@
 .submit:hover { background: var(--crimson); }
 .status { margin-top: 18px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
 .status a { text-decoration: underline; overflow-wrap: anywhere; }
-@media (max-width: 480px) { .dialog { padding: 40px 24px 24px; } .fields { grid-template-columns: 1fr; gap: 0; } .wrap { padding-top: 40px; } }
+@media (max-width: 767px) { .wrap { justify-content: center; padding-top: 40px; } }
+@media (max-width: 480px) { .dialog { padding: 40px 24px 24px; } .fields { grid-template-columns: 1fr; gap: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .cloud, .shape { transition: none; }
   .first, .second, .dialog[open] { animation: none; }
