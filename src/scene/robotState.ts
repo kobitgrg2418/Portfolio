@@ -1,11 +1,14 @@
 // Single proxy object tweened by GSAP. x/y are normalised screen coords (-1..1), yaw in degrees.
 export type Pose = { x: number; y: number; scale: number; yaw: number }
+export const ROBOT_CAMERA = { fov: 35, distance: 4.08 }
 
 export const robotState = {
   x: 0, y: -0.05, scale: 1, yaw: 0,
   speed: 0, // scroll velocity, written by SmoothScrollProvider
   tone: 0,  // 0 = graphite (light sections), 1 = white (dark sections)
   projectTarget: null as HTMLElement | null,
+  timelineActive: false,
+  timelineTravel: 0,
 }
 
 type PoseSet = { hero: Pose; about: Pose; aboutEnd: Pose; projects: Pose; timeline: Pose; footer: Pose }

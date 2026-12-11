@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { loadGlbActor } from './glbActor'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { robotState } from './robotState'
+import { robotState, ROBOT_CAMERA } from './robotState'
 import { setSceneStatus } from './sceneStatus'
 import { createProceduralRobot, type Actor } from './proceduralRobot'
 
@@ -40,7 +40,7 @@ export default function RobotCanvas() {
     const dprCap = () => (window.innerWidth < 768 ? 1.5 : 2)
 
     const scene = new THREE.Scene()
-    const FOV = 35, DIST = 4.08 // 1.8 tall robot ≈ 70vh at scale 1
+    const FOV = ROBOT_CAMERA.fov, DIST = ROBOT_CAMERA.distance
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 50)
     camera.position.set(0, 0, DIST)
 
@@ -140,6 +140,10 @@ export default function RobotCanvas() {
     let lastScrollY = window.scrollY
     let travelDirection = 0
     let travelSpeed = 0
+    let previousTimelineTravel = robotState.timelineTravel
+    let wasOnTimeline = false
+    let timelineSpeed = 0
+    let timelineDirection = 1
     let stillTime = 0
     let hoverTime = 0
     let hoveredCard: HTMLElement | null = null
@@ -156,6 +160,11 @@ export default function RobotCanvas() {
       speedS += ((reduce ? 0 : Math.min(Math.max(Math.abs(s.speed) / 25, scrollSpeed / 700), 1)) - speedS) * a
 
       const halfW = halfH * camera.aspect
+      const timelineDelta = s.timelineActive && wasOnTimeline ? s.timelineTravel - previousTimelineTravel : 0
+      previousTimelineTravel = s.timelineTravel
+      wasOnTimeline = s.timelineActive
+      timelineSpeed += (timelineDelta * 2 * halfH / Math.max(dt, 0.001) - timelineSpeed) * (1 - Math.exp(-dt * 8))
+      if (Math.abs(timelineSpeed) > 0.02) timelineDirection = Math.sign(timelineSpeed)
       holder.position.set(s.x * halfW, s.y * halfH - 0.9 * s.scale, 0)
       holder.scale.setScalar(s.scale)
 
@@ -172,7 +181,7 @@ export default function RobotCanvas() {
         hoverTime = 0
       }
       hoverTime = stillTime > 0.2 ? hoverTime + dt : 0
-      const pointing = hoverTime > 0.3 && !!rect && rect.bottom > 0 && rect.top < window.innerHeight
+      const pointing = !s.timelineActive && hoverTime > 0.3 && !!rect && rect.bottom > 0 && rect.top < window.innerHeight
       if (pointing && rect) {
         pointTarget.set(
           ((rect.left + rect.width / 2) / window.innerWidth * 2 - 1) * halfW,
@@ -181,13 +190,14 @@ export default function RobotCanvas() {
         )
       }
       const walkingAcross = !reduce && (moving || (stillTime < 0.3 && travelDirection !== 0))
-      const walkSpeed = pointing ? 0 : walkingAcross ? Math.min(Math.abs(travelSpeed) * 1.8, 1) : 0
-      const yawTarget = walkSpeed > 0.035 ? travelDirection * 65 : 0
+      const walkSpeed = reduce ? 0 : s.timelineActive ? Math.min(Math.abs(timelineSpeed) * 2, 1) : pointing ? 0 : walkingAcross ? Math.min(Math.abs(travelSpeed) * 1.8, 1) : 0
+      const yawTarget = s.timelineActive ? (timelineDirection > 0 ? 0 : 180) : walkSpeed > 0.035 ? travelDirection * 65 : 0
       yawS += (yawTarget - yawS) * a
       pivot.rotation.y = THREE.MathUtils.degToRad(yawS)
 
       const waving = !!hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.65 && speedS < 0.12
       canvas.dataset.gesture = pointing ? 'point' : walkSpeed > 0.035 ? 'walk' : waving ? 'wave' : 'idle'
+      canvas.dataset.timeline = String(s.timelineActive)
       holder.updateMatrixWorld(true)
       actor?.update(dt, 0.2 + speedS * 1.4, {
         wave: waving, walk: walkSpeed, point: pointing ? pointTarget : null, reducedMotion: reduce,

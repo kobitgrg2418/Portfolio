@@ -70,6 +70,7 @@ export const projects: Project[] = [
 
 export const timeline = [
   { date: '2024 - Present', label: 'Studies', title: 'Bachelor of Information Technology', body: 'I study at Pokhara Informatics College, affiliated with London Metropolitan University.', note: 'Pokhara, Nepal', tags: ['BIT', 'Information Technology'] },
+  { date: 'Sep 22 - Present', label: 'Internship', title: 'Full Stack Developer Intern', body: 'I joined Everacy Tech as a full stack developer intern.', note: 'Everacy Tech', tags: ['Everacy Tech', 'Full Stack Development', 'Internship'] },
   { date: 'Art practice', label: 'Art', title: 'Composition and color', body: 'I make art alongside my development work. That practice influences how I arrange text, choose colors, and use images on a website.', note: 'Art and web design', tags: ['Composition', 'Color', 'Layout'] },
   { date: 'Selected work', label: 'Projects', title: 'Websites and applications', body: 'Orhanza is a tailoring storefront. RoutineOS is a personal dashboard. Other projects include an interior design site, a hospitality site, and an art gallery.', note: 'See the Work section for previews', tags: ['Storefronts', 'Dashboards', 'Galleries'] },
   { date: 'Development', label: 'Stack', title: 'Next.js and Django', body: 'I build frontends with Next.js and React, and backend systems with Django. I use Three.js and GSAP for 3D scenes and scroll animations.', note: 'See the About section for the full stack', tags: ['Next.js', 'Django', 'Three.js'] },

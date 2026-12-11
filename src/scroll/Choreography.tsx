@@ -2,14 +2,14 @@
 import { useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { robotState, getPoses, type Pose } from '@/scene/robotState'
+import { robotState, getPoses, ROBOT_CAMERA, type Pose } from '@/scene/robotState'
 import { useSceneStatus } from '@/scene/sceneStatus'
 
 const $ = <T extends Element>(sel: string) => gsap.utils.toArray<T>(sel)
 const pose = (p: Pose) => ({ x: p.x, y: p.y, scale: p.scale, yaw: p.yaw })
 const P = () => getPoses()
 const THEMES: [string, 'light' | 'dark'][] = [
-  ['#hero', 'light'], ['#about', 'light'], ['#projects', 'dark'], ['#timeline', 'light'], ['#contact', 'dark'],
+  ['#hero', 'light'], ['#about', 'light'], ['#projects', 'dark'], ['#timeline', 'dark'], ['#contact', 'dark'],
 ]
 
 export default function Choreography() {
@@ -41,7 +41,7 @@ export default function Choreography() {
           ['#hero', () => P().hero, 0, '#ffffff'],
           ['#about', () => P().about, 0, '#ffffff'],
           ['#projects', () => P().projects, 1, '#000000'],
-          ['#timeline', () => ({ ...P().timeline, y: 0 }), 0, '#ffffff'],
+          ['#timeline', () => ({ ...P().timeline, x: -0.88, y: -0.76, scale: 0.14 }), 1, '#0a0a0a'],
           ['#contact', () => P().footer, 1, '#000000'],
         ]
         stat.forEach(([sel, p, tone, bg]) =>
@@ -87,23 +87,55 @@ export default function Choreography() {
       // Page background turns black as the Projects section enters (body is the only target)
       gsap.fromTo(document.body, { backgroundColor: '#ffffff' }, { backgroundColor: '#000000', ease: 'none', immediateRender: false, scrollTrigger: { trigger: '#projects', start: 'top 85%', end: 'top 45%', scrub: true } })
 
-      // The chapter explorer scrolls naturally, with the robot at the edge.
-      const journeyPose = () => ({ ...P().timeline, x: 0.86, y: -0.76 })
+      const rail = document.querySelector<HTMLElement>('[data-timeline-line]')!
+      const railFill = rail.querySelector<HTMLElement>('[data-timeline-fill]')!
+      const nodes = $<HTMLElement>('[data-timeline-node]')
+      const cards = $<HTMLElement>('[data-timeline-card]')
+      const railScale = () => window.innerWidth < 768 ? 0.14 : 0.22
+      const halfH = Math.tan(ROBOT_CAMERA.fov * Math.PI / 360) * ROBOT_CAMERA.distance
+      // The renderer places the model's center 0.9 units above its feet.
+      const footOffset = () => 0.9 * railScale() / halfH
+      const railX = () => (rail.getBoundingClientRect().left + 0.5) / window.innerWidth * 2 - 1
+      const anchorY = () => 1 - 2 * 0.65 + footOffset()
       const s4 = mk()
-      reg(s4, gsap.timeline({ scrollTrigger: { trigger: '#timeline', start: 'top bottom', end: 'top 25%', ...scrub } }))
-        .fromTo(s4, { x: () => P().projects.x, y: () => P().projects.y, scale: () => P().projects.scale, yaw: () => P().projects.yaw, tone: 1 },
-          { x: () => journeyPose().x, y: () => journeyPose().y, scale: () => journeyPose().scale, yaw: 0, tone: 0, ease: 'power2.inOut', ...NR }, 0)
+      reg(s4, gsap.timeline({ scrollTrigger: { trigger: '#timeline', start: 'top bottom', endTrigger: rail, end: 'top 65%', ...scrub } }))
+        .fromTo(s4, { x: () => P().projects.x, y: () => P().projects.y, scale: () => P().projects.scale, yaw: 0, tone: 1 },
+          { x: railX, y: anchorY, scale: railScale, yaw: 0, tone: 1, ease: 'power2.inOut', ...NR }, 0)
 
-      // 5) Timeline -> Footer
+      const journey = { ...mk(), progress: 0 }
+      const journeyTimeline = reg(journey, gsap.timeline({ scrollTrigger: {
+        trigger: rail, start: 'top 65%', end: 'bottom 65%', scrub: 0.6, invalidateOnRefresh: true,
+      } }))
+      journeyTimeline.fromTo(journey, { progress: 0 }, { progress: 1, ease: 'none', duration: 1 })
+
+      cards.forEach((card) => {
+        gsap.fromTo(card, { opacity: 0.18, y: 28 }, { opacity: 1, y: 0, ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top 90%', end: 'top 60%', scrub: true, invalidateOnRefresh: true },
+        })
+      })
+
+      // Leave the end of the line before entering the footer.
       const s5 = mk()
-      reg(s5, gsap.timeline({ scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'top 30%', ...scrub } }))
-        .fromTo(s5, { x: () => journeyPose().x, y: () => journeyPose().y, scale: () => journeyPose().scale, yaw: 0, tone: 0 },
+      reg(s5, gsap.timeline({ scrollTrigger: { trigger: rail, start: 'bottom 65%', end: 'bottom 15%', ...scrub } }))
+        .fromTo(s5, { x: railX, y: anchorY, scale: railScale, yaw: 0, tone: 1 },
           { x: () => P().footer.x, y: () => P().footer.y, scale: () => P().footer.scale, yaw: 0, tone: 1, ease: 'power2.inOut', ...NR }, 0)
 
       // Pick the proxy of the last segment that has started; default to the hero pose.
       const sync = () => {
+        const rect = rail.getBoundingClientRect()
+        const distance = rect.height * journey.progress
+        journey.x = railX()
+        journey.y = 1 - 2 * (rect.top + distance) / window.innerHeight + footOffset()
+        journey.scale = railScale()
+        journey.tone = 1
+        railFill.style.transform = 'scaleY(' + journey.progress + ')'
+        nodes.forEach((node) => {
+          node.dataset.passed = String(node.getBoundingClientRect().top - rect.top <= distance)
+        })
         let src: Seg | null = null
         for (const sg of segs) if ((sg.tl.scrollTrigger?.progress ?? 0) > 0) src = sg.proxy
+        robotState.timelineActive = src === journey
+        robotState.timelineTravel = distance / window.innerHeight
         if (src) { robotState.x = src.x; robotState.y = src.y; robotState.scale = src.scale; robotState.yaw = src.yaw; robotState.tone = src.tone }
         else Object.assign(robotState, pose(P().hero), { tone: 0 })
       }
@@ -133,6 +165,8 @@ export default function Choreography() {
       window.clearTimeout(t)
       cleanup.forEach((f) => f())
       ctx.revert()
+      robotState.timelineActive = false
+      robotState.timelineTravel = 0
       gsap.set(document.body, { clearProps: 'backgroundColor' })
     }
   }, [])
