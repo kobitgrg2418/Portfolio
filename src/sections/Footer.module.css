@@ -1,13 +1,32 @@
-.footer { position: relative; background: var(--black); color: #f5f5f7; min-height: 100svh; display: flex; align-items: center; padding: var(--pad-y) 0 96px; }
-.inner { position: relative; z-index: 2; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+﻿.footer { position: relative; background: #080808; color: #f5f5f7; padding: clamp(88px, 12vw, 144px) 0 32px; }
+.inner { position: relative; z-index: 2; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .footer :global(*:focus-visible) { outline-color: var(--crimson-on-dark); }
-.title { font-size: clamp(56px, 11vw, 168px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin: 0; }
-.mail { font-size: clamp(20px, 3vw, 32px); letter-spacing: -0.01em; border-bottom: 1px solid var(--grey-dark); transition: color .4s var(--ease), border-color .4s var(--ease); }
-.mail:hover { color: var(--crimson-on-dark); border-color: var(--crimson-on-dark); }
-.socials { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.socials a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--grey-dark); border-radius: 50%; transition: color .4s var(--ease), border-color .4s var(--ease); }
-.socials a:hover { color: var(--crimson-on-dark); border-color: var(--crimson-on-dark); }
-.top { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; background: none; border: 1px solid var(--grey-dark); color: #f5f5f7; border-radius: 999px; padding: 10px 18px; font-size: 14px; cursor: pointer; transition: border-color .4s var(--ease), color .4s var(--ease); }
-.top:hover { border-color: var(--crimson-on-dark); color: var(--crimson-on-dark); }
-.pulse { position: absolute; z-index: 2; right: calc(10% + 56px); bottom: 14%; width: 8px; height: 8px; border-radius: 50%; background: var(--crimson-on-dark); animation: pulse 2s var(--ease) infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(200,34,63,.6); } 100% { box-shadow: 0 0 0 16px rgba(200,34,63,0); } }
+.eyebrow, .label { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: #a3a0a0; font-weight: 400; }
+.title { font-size: clamp(44px, 6.5vw, 88px); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; margin: 24px 0; }
+.title em { font-family: Georgia, serif; font-weight: 400; color: #d9687e; letter-spacing: -.045em; }
+.intro { max-width: 46ch; color: #a3a0a0; font-size: 16px; line-height: 1.7; margin-bottom: 28px; }
+.mail { display: inline-flex; align-items: center; gap: 20px; max-width: 100%; padding: 0 0 12px; font-size: clamp(18px, 2.5vw, 30px); letter-spacing: -.025em; border-bottom: 1px solid #5b5657; transition: color .25s, border-color .25s; }
+.mail span { overflow-wrap: anywhere; }
+.mail svg { flex-shrink: 0; transition: transform .25s var(--ease); }
+.mail:hover { color: #d9687e; border-color: #d9687e; }
+.mail:hover svg { transform: translate(3px, -3px); }
+.details { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-top: 72px; padding: 40px 0; border-top: 1px solid #303030; }
+.name { font-size: 22px; font-weight: 500; letter-spacing: -.035em; }
+.identity p { font-size: 14px; color: #a3a0a0; line-height: 1.7; margin-top: 12px; }
+.location { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #a3a0a0; margin-top: 20px; }
+.location span { width: 5px; height: 5px; border-radius: 50%; background: #d9687e; }
+.label { margin-bottom: 18px; }
+.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.links a { display: inline-flex; align-items: center; gap: 12px; min-height: 36px; font-size: 14px; transition: color .25s; }
+.links a:hover, .name:hover { color: #d9687e; }
+.bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid #303030; padding-top: 24px; }
+.bottom p { color: #a3a0a0; font-size: 11px; }
+.top { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 12px; transition: color .25s; }
+.top:hover { color: #d9687e; }
+@media (max-width: 600px) {
+  .details { grid-template-columns: 1fr 1fr; gap: 32px 24px; margin-top: 48px; padding: 32px 0; }
+  .identity { grid-column: 1 / -1; }
+  .bottom { align-items: flex-start; flex-direction: column; gap: 12px; padding-right: 64px; }
+  .mail { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .mail, .mail svg, .links a, .top { transition: none; } }
