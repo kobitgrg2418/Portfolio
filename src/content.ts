@@ -50,6 +50,7 @@ export const stackGroups: { title: string; items: StackItem[] }[] = [
     { name: 'GSAP', color: '#57A500', path: siGsap.path },
   ] },
   { title: 'Databases & Backend', items: [
+    { name: 'Django', color: '#092E20', path: 'M0 2h6v4h5V2h6v16c0 3-2 4-5 4H5v-4h6v-2H6c-4 0-6-2-6-6V2zm6 8c0 2 1 3 3 3h2V9H6v1z' },
     { name: 'MongoDB', color: '#47A248', path: siMongodb.path },
     { name: 'PostgreSQL', color: '#4169E1', path: siPostgresql.path },
     { name: 'Supabase', color: '#3ECF8E', path: siSupabase.path },
