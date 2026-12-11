@@ -12,7 +12,7 @@ export default function Projects() {
         <div data-parallax="-30"><Reveal index={1}><h2 id="projects-title" className={`sectionTitle ${styles.title}`}>Projects</h2></Reveal></div>
         <div className={styles.grid}>
           {projects.map((p, i) => (
-            <div key={p.slug} data-parallax={i % 2 ? -36 : 18} className={i === 0 ? styles.wide : undefined}>
+            <div key={p.slug} data-parallax={i % 2 ? -36 : 18}>
               <ProjectCard project={p} index={i} />
             </div>
           ))}

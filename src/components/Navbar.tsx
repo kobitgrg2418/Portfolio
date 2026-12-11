@@ -9,8 +9,18 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [overHero, setOverHero] = useState(true)
   const [active, setActive] = useState<string | null>(null)
+  const [localTime, setLocalTime] = useState('')
   const headerRef = useRef<HTMLElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const updateTime = () => setLocalTime(new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit', hour12: false,
+    }).format(new Date()))
+    updateTime()
+    const interval = window.setInterval(updateTime, 60_000)
+    return () => window.clearInterval(interval)
+  }, [])
 
   useEffect(() => {
     const hero = document.getElementById('hero')
@@ -78,7 +88,7 @@ export default function Navbar() {
       <div className={styles.inner}>
         <a href="#hero" onClick={go('top')} className={styles.logo}>{site.name}</a>
         <div className={styles.actions}>
-          <span className={styles.location}>Pokhara, NP</span>
+          <span className={styles.location}><time>{localTime}</time><span aria-hidden="true"> · </span>Pokhara, NP</span>
           <button ref={buttonRef} type="button" className={styles.toggle} onClick={() => setOpen(!open)} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="primary-navigation">
             <span className={styles.hamburger} data-open={open} aria-hidden="true"><span /><span /></span>
           </button>

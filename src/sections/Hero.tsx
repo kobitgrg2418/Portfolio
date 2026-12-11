@@ -34,10 +34,9 @@ export default function Hero() {
         <div className={styles.right}>
           <motion.div variants={item} className={styles.blockTop}>
             <span className={styles.dot} aria-hidden="true" />
-            <p>{site.tagline}</p>
+            {site.tagline && <p>{site.tagline}</p>}
           </motion.div>
           <motion.div variants={item} className={styles.blockBottom}>
-            <p className={styles.role}>{site.role}</p>
             <p className={styles.line2}>{site.roleLine}</p>
             <a href="#projects" onClick={toProjects} className={styles.pill}>View projects</a>
           </motion.div>

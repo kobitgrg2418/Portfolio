@@ -7,10 +7,10 @@ export const site = {
   name: 'Kobit Gurung',
   first: 'Kobit',
   last: 'Gurung',
-  eyebrow: 'Portfolio · Pokhara, Nepal',
+  eyebrow: 'Pokhara, Nepal',
   role: 'Full-Stack Developer · Django & Next.js',
-  tagline: 'Curiosity into shipped software.',
-  roleLine: 'I specialize in visually appealing frontends and immersive, interactive web experiences.',
+  tagline: '',
+  roleLine: 'I bring an artistic eye for composition and creativity to every project, crafting visually engaging frontends and immersive web experiences.',
   email: 'kobitgrg22@gmail.com',
   nav: [
     { id: 'about', label: 'About' },
@@ -24,7 +24,7 @@ export const about = {
   title: 'A student-builder turning curiosity into shipped software.',
   paragraphs: [
     'I am a Full Stack Developer and real-life artist based in Pokhara. My specialty is creating visually appealing frontends and immersive, interactive experiences that make websites feel alive.',
-    'I bring an artist?s attention to composition, color, and detail to the web, combining thoughtful design with responsive interfaces, purposeful animation, and engaging interactions.',
+    'I bring an artistic eye for composition, color, and detail to the web, combining thoughtful design with responsive interfaces, purposeful animation, and engaging interactions.',
     'Working with Next.js and Django, I connect those experiences to reliable backend systems and REST APIs to build complete, useful digital products.',
   ],
   stats: [
