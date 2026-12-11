@@ -8,15 +8,6 @@ import { useSceneStatus } from '@/scene/sceneStatus'
 const $ = <T extends Element>(sel: string) => gsap.utils.toArray<T>(sel)
 const pose = (p: Pose) => ({ x: p.x, y: p.y, scale: p.scale, yaw: p.yaw })
 const P = () => getPoses()
-const ndcY = (el: Element, section: Element) => {
-  const r = el.getBoundingClientRect(), s = section.getBoundingClientRect()
-  return 1 - 2 * ((r.top - s.top + r.height / 2) / window.innerHeight)
-}
-const ndcX = (el: Element) => {
-  const r = el.getBoundingClientRect()
-  return ((r.left + r.width / 2) / window.innerWidth) * 2 - 1
-}
-
 const THEMES: [string, 'light' | 'dark'][] = [
   ['#hero', 'light'], ['#about', 'light'], ['#projects', 'dark'], ['#timeline', 'light'], ['#contact', 'dark'],
 ]
@@ -96,52 +87,18 @@ export default function Choreography() {
       // Page background turns black as the Projects section enters (body is the only target)
       gsap.fromTo(document.body, { backgroundColor: '#ffffff' }, { backgroundColor: '#000000', ease: 'none', immediateRender: false, scrollTrigger: { trigger: '#projects', start: 'top 85%', end: 'top 45%', scrub: true } })
 
-      // 4) Projects -> Timeline approach (robot back to graphite on the light section)
-      const section = document.querySelector('#timeline')!
-      const nodes = $<HTMLElement>('[data-node]')
-      const cards = $<HTMLElement>('[data-card]')
-      const spine = document.querySelector('[data-spine]')!
-      const fill = document.querySelector('[data-spine-fill]')!
-      const spineX = () => ndcX(spine)
-      const nodeY = (i: number) => ndcY(nodes[i], section) + P().timeline.scale * 0.65 // robot stands on the node
-      const frac = (i: number) => {
-        const sr = spine.getBoundingClientRect(), nr = nodes[i].getBoundingClientRect()
-        return gsap.utils.clamp(0, 1, (nr.top + nr.height / 2 - sr.top) / sr.height)
-      }
-      const approachY = () => Math.min(P().timeline.y, nodeY(0) + 0.3)
-
+      // The chapter explorer scrolls naturally, with the robot at the edge.
+      const journeyPose = () => ({ ...P().timeline, x: 0.86, y: -0.76 })
       const s4 = mk()
-      reg(s4, gsap.timeline({ scrollTrigger: { trigger: '#timeline', start: 'top bottom', end: 'top top', ...scrub } }))
-        .fromTo(s4, { x: () => P().projects.x, y: () => P().projects.y, scale: () => P().projects.scale, yaw: () => P().projects.yaw },
-          { x: spineX, y: approachY, scale: () => P().timeline.scale, yaw: 0, ease: 'power2.inOut', ...NR }, 0)
-        .fromTo(s4, { tone: 1 }, { tone: 0, ease: 'none', duration: 0.6, ...NR }, 0)
-
-      // Pinned timeline: robot descends the spine and pauses at each node
-      gsap.set(cards, { opacity: 0, y: 32 })
-      const sp = mk()
-      const tl = reg(sp, gsap.timeline({
-        scrollTrigger: {
-          trigger: '#timeline', start: 'top top', end: '+=320%', pin: true, ...scrub,
-          snap: { snapTo: 'labels', duration: { min: 0.2, max: 0.7 }, delay: 0.05, ease: 'power2.inOut' },
-        },
-      }))
-      tl.set(sp, { x: spineX, scale: () => P().timeline.scale, yaw: 0, tone: 0 }, 0).addLabel('start')
-      nodes.forEach((n, i) => {
-        const fromY = i === 0 ? approachY : () => nodeY(i - 1)
-        tl.fromTo(sp, { y: fromY }, { y: () => nodeY(i), duration: 1, ease: 'power2.inOut', ...NR })
-          .fromTo(fill, { scaleY: () => (i === 0 ? 0 : frac(i - 1)) }, { scaleY: () => frac(i), duration: 1, ease: 'power2.inOut', ...NR }, '<')
-          .addLabel(`n${i}`)
-          .to(n, { backgroundColor: '#9b0f2a', scale: 1.25, duration: 0.3 }, `n${i}`)
-          .to(cards[i], { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, `n${i}`)
-          .to({}, { duration: 0.5 })
-      })
+      reg(s4, gsap.timeline({ scrollTrigger: { trigger: '#timeline', start: 'top bottom', end: 'top 25%', ...scrub } }))
+        .fromTo(s4, { x: () => P().projects.x, y: () => P().projects.y, scale: () => P().projects.scale, yaw: () => P().projects.yaw, tone: 1 },
+          { x: () => journeyPose().x, y: () => journeyPose().y, scale: () => journeyPose().scale, yaw: 0, tone: 0, ease: 'power2.inOut', ...NR }, 0)
 
       // 5) Timeline -> Footer
       const s5 = mk()
       reg(s5, gsap.timeline({ scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'top 30%', ...scrub } }))
-        .fromTo(s5, { x: spineX, y: () => nodeY(nodes.length - 1), scale: () => P().timeline.scale, yaw: 0 },
-          { x: () => P().footer.x, y: () => P().footer.y, scale: () => P().footer.scale, yaw: 0, ease: 'power2.inOut', ...NR }, 0)
-        .fromTo(s5, { tone: 0 }, { tone: 1, ease: 'none', duration: 0.6, ...NR }, 0)
+        .fromTo(s5, { x: () => journeyPose().x, y: () => journeyPose().y, scale: () => journeyPose().scale, yaw: 0, tone: 0 },
+          { x: () => P().footer.x, y: () => P().footer.y, scale: () => P().footer.scale, yaw: 0, tone: 1, ease: 'power2.inOut', ...NR }, 0)
 
       // Pick the proxy of the last segment that has started; default to the hero pose.
       const sync = () => {

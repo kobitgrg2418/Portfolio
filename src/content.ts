@@ -74,10 +74,10 @@ export const projects: Project[] = [
 ]
 
 export const timeline = [
-  { date: '2024 – Present', title: 'BIT, Pokhara Informatics College', body: 'Bachelor of Information Technology, affiliated with London Metropolitan University.' },
-  { date: 'YYYY', title: 'Milestone title', body: 'Short description of what happened and what you learned.' },
-  { date: 'YYYY', title: 'Milestone title', body: 'Short description of what happened and what you learned.' },
-  { date: 'YYYY', title: 'Milestone title', body: 'Short description of what happened and what you learned.' },
+  { date: '2024 ? Present', label: 'Learning', title: 'Building the foundation.', body: 'Studying for a Bachelor of Information Technology at Pokhara Informatics College, affiliated with London Metropolitan University.', note: 'Pokhara Informatics College', tags: ['BIT', 'Technology', 'Curiosity'] },
+  { date: 'Ongoing', label: 'Creating', title: 'An artist?s eye. A developer?s mindset.', body: 'Bringing composition, color, and attention to detail from art into the web. Exploring how thoughtful design and purposeful motion can make digital experiences feel alive.', note: 'Art meets interaction', tags: ['Composition', 'Color', 'Motion'] },
+  { date: 'Selected work', label: 'Building', title: 'Ideas become experiences.', body: 'From storefronts and personal dashboards to an art gallery and a hospitality website, each project is a place to bring design and development together.', note: 'Explore the projects above', tags: ['Next.js', 'Django', 'Web experiences'] },
+  { date: 'Looking ahead', label: 'Exploring', title: 'The next chapter is open.', body: 'Continuing to learn, experiment, and bring an artistic perspective to useful digital products. There is always another idea worth exploring.', note: 'A work in progress', tags: ['Experimentation', 'Creativity', 'Growth'] },
 ]
 
 export const socials = [
