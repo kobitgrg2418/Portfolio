@@ -170,6 +170,9 @@
 @media (max-width: 767px) {
   .contactGrid { grid-template-columns: 1fr; gap: 48px; }
   .title { max-width: 100%; }
+  .mail { max-width: 100%; overflow-wrap: anywhere; }
+  .field input, .field select, .field textarea { font-size: 16px; }
+  .links a { min-height: 44px; }
 }
 
 @media (max-width: 600px) {

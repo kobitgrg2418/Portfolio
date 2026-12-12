@@ -18,4 +18,15 @@
 .cueFill { position: absolute; inset: 0; background: var(--crimson); transform: scaleY(0); transform-origin: top; }
 @media (max-width: 600px) { .roles { font-size: 10px; gap: 72px; } .roles span { max-width: 110px; } .cue .eyebrow { font-size: 10px; } }
 @media (max-width: 1023px) { .inner { grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; } }
-@media (max-width: 767px) { .hero { padding-top: 110px; } .inner { grid-template-columns: 1fr; gap: 32px; } .name { font-size: clamp(76px, 20vw, 140px); } .right { margin-top: 40vh; max-width: 420px; } }
+@media (max-width: 767px) {
+  .hero { padding: 104px 0 128px; }
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .name { font-size: clamp(64px, 20vw, 140px); }
+  .right { margin-top: clamp(180px, 36svh, 320px); max-width: 420px; gap: 0; }
+  .line2 { margin-top: 0; font-size: 16px; }
+  .pill { min-height: 44px; }
+  .roles { font-size: 10px; gap: 80px; }
+}
+@media (max-height: 500px) and (max-width: 767px) {
+  .right { margin-top: 32px; }
+}

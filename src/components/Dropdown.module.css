@@ -10,3 +10,8 @@
 .root[data-compact="true"] { width: auto; font-size: 12px; }
 .root[data-compact="true"] .trigger { justify-content: center; padding: 8px 12px; border: 1px solid currentColor; border-radius: 999px; }
 .root[data-compact="true"] .menu { left: auto; right: 0; }
+@media (max-width: 767px) {
+  .trigger, .option { min-height: 44px; }
+  .root { font-size: 16px; }
+  .menu { min-width: min(170px, calc(100vw - 32px)); }
+}

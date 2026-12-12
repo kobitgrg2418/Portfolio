@@ -23,13 +23,15 @@
 .tags li { padding: 4px 10px; border: 1px solid var(--grey-dark); border-radius: 999px; font-size: 10px; color: var(--muted-on-dark); }
 @media (max-width: 767px) {
   .section { padding-top: 80px; }
-  .inner { grid-template-columns: 1fr; gap: 56px; padding-left: 32px; }
-  .heading { position: static; padding-left: 32px; padding-bottom: 0; }
-  .heading h2 { font-size: 48px; }
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .heading { position: static; padding-bottom: 0; }
+  .heading h2 { font-size: clamp(36px, 9vw, 48px); }
   .hint { margin-top: 24px; }
-  .journey { padding-left: 40px; }
-  .node { left: -44px; }
-  .card { padding: 24px; min-height: 340px; border-radius: 20px; }
+  .journey { padding-left: 24px; }
+  .node { left: -28px; }
+  .card { padding: clamp(16px, 4vw, 24px); min-height: 0; border-radius: 20px; }
+  .cardTop { flex-wrap: wrap; gap: 8px 16px; }
+  .card h3, .body { overflow-wrap: anywhere; }
   .entries { gap: 28px; }
   .date { font-size: clamp(28px, 7vw, 40px); margin: 36px 0 24px; }
 }

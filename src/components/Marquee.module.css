@@ -5,5 +5,5 @@
 .item { min-height: 104px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px 12px; border: 1px solid var(--border); border-radius: 14px; color: inherit; font-size: 16px; text-align: center; background: var(--stack-surface); transition: border-color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease); }
 .item svg { flex: 0 0 auto; width: 28px; height: 28px; }
 .item:hover { border-color: #cc4460; background: var(--stack-hover); transform: translateY(-3px); }
-@media (max-width: 767px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .item { min-height: 88px; font-size: 14px; } .group + .group { margin-top: 28px; } }
+@media (max-width: 767px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .item { min-height: 104px; font-size: 14px; flex-direction: column; gap: 10px; padding: 16px 8px; overflow-wrap: anywhere; } .group + .group { margin-top: 28px; } }
 @media (prefers-reduced-motion: reduce) { .item { transition: none; } .item:hover { transform: none; } }

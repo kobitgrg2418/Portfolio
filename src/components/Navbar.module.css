@@ -26,3 +26,11 @@
 @media (prefers-reduced-motion: reduce) { .hamburger span { transition: none; } }
 
 .nav[data-hero="true"] { background: var(--hero-bg, #fff); color: #1d1d1f; backdrop-filter: none; -webkit-backdrop-filter: none; }
+@media (max-width: 767px) {
+  .location, .languageLabel { display: none; }
+  .inner { gap: 12px; }
+  .actions { gap: 8px; flex-shrink: 0; }
+  .logo { font-size: clamp(16px, 4.5vw, 19px); }
+  .toggle { width: 44px; height: 44px; }
+  .panel { max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+}
