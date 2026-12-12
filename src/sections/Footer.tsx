@@ -1,6 +1,7 @@
 ﻿'use client'
 import { useState, type FormEvent, type MouseEvent } from 'react'
-import { ArrowRight, ArrowUp, ChevronDown } from 'lucide-react'
+import { ArrowRight, ArrowUp } from 'lucide-react'
+import Dropdown from '@/components/Dropdown'
 import { site, socials } from '@/content'
 import Reveal from '@/components/Reveal'
 import { useLenis } from '@/scroll/SmoothScrollProvider'
@@ -17,6 +18,7 @@ const BUDGET_RANGES = [
 
 export default function Footer() {
   const { t, language } = useLanguage()
+  const [budget, setBudget] = useState('')
   const budgetLabels = {
     en: ['Under $500', '$500 – $1,500', '$1,500 – $5,000', '$5,000+', 'Not sure yet'],
     hi: ['$500 से कम', '$500 – $1,500', '$1,500 – $5,000', '$5,000 से अधिक', 'अभी तय नहीं'],
@@ -29,7 +31,8 @@ export default function Footer() {
     fr: ['Moins de $500', '$500 – $1,500', '$1,500 – $5,000', 'Plus de $5,000', 'Pas encore défini'],
   }[language]
   const lenis = useLenis()
-  const [draftOpened, setDraftOpened] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [status, setStatus] = useState('')
 
   const go = (id: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById(id)
@@ -44,19 +47,31 @@ export default function Footer() {
     target.focus({ preventScroll: true })
   }
 
-  const createDraft = (event: FormEvent<HTMLFormElement>) => {
+  const sendMessage = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (sending) return
+    const form = event.currentTarget
     const data = new FormData(event.currentTarget)
     const name = String(data.get('name') ?? '').trim()
     const email = String(data.get('email') ?? '').trim()
     const budget = String(data.get('budget') ?? '').trim()
     const details = String(data.get('details') ?? '').trim()
     if (!name || !email || !details) return
-    const subject = encodeURIComponent(`New project inquiry - ${name}`)
-    const budgetLine = budget ? `\nBudget: ${budget}` : ''
-    const body = encodeURIComponent(`Hi Kobit,\n\n${details}${budgetLine}\n\nFrom: ${name}\nEmail: ${email}`)
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
-    setDraftOpened(true)
+    setSending(true)
+    setStatus('')
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, budget, details }),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'Unable to send your message.')
+      setStatus('Your message has been submitted successfully. Thank you!')
+      form.reset()
+      setBudget('')
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Unable to send. Please try again.')
+    } finally { setSending(false) }
   }
 
   return (
@@ -74,7 +89,7 @@ export default function Footer() {
               </a>
             </div>
 
-            <form className={styles.form} onSubmit={createDraft}>
+            <form className={styles.form} onSubmit={sendMessage} aria-busy={sending}>
               <div className={styles.field}>
                 <label htmlFor="contact-name">{t.contact.name}</label>
                 <input
@@ -103,15 +118,7 @@ export default function Footer() {
 
               <div className={styles.field}>
                 <label htmlFor="contact-budget">{t.contact.budget}</label>
-                <div className={styles.selectWrap}>
-                  <select id="contact-budget" name="budget" defaultValue="">
-                    <option value="">{t.contact.range}</option>
-                    {BUDGET_RANGES.map((range, index) => (
-                      <option key={range} value={range}>{budgetLabels[index]}</option>
-                    ))}
-                  </select>
-                  <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" />
-                </div>
+                <Dropdown id="contact-budget" name="budget" label={t.contact.budget} value={budget} onChange={setBudget} options={[{ value: '', label: t.contact.range }, ...BUDGET_RANGES.map((range, index) => ({ value: range, label: budgetLabels[index] }))]} />
               </div>
 
               <div className={styles.field}>
@@ -128,14 +135,9 @@ export default function Footer() {
               </div>
 
               <div className={styles.actions}>
-                <button type="submit" className={styles.submit}>{t.contact.submit}</button>
+                <button type="submit" className={styles.submit} disabled={sending}>{sending ? 'Sending…' : t.contact.submit}</button>
                 <p className={styles.replyNote}>{t.contact.reply}</p>
-                {draftOpened && (
-                  <p role="status" className={styles.status}>
-                    Your email app should open with your message. Nothing has been sent yet. If it doesn&rsquo;t open, email{' '}
-                    <a href={`mailto:${site.email}`}>{site.email}</a> directly.
-                  </p>
-                )}
+                {status && <p role="status" className={styles.status}>{status}</p>}
               </div>
             </form>
           </div>

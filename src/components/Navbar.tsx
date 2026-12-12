@@ -4,6 +4,7 @@ import { site } from '@/content'
 import { useLenis } from '@/scroll/SmoothScrollProvider'
 import styles from './Navbar.module.css'
 import { languages, useLanguage } from '@/i18n/LanguageProvider'
+import Dropdown from './Dropdown'
 
 export default function Navbar() {
   const lenis = useLenis()
@@ -91,12 +92,10 @@ export default function Navbar() {
         <a href="#hero" onClick={go('top')} className={styles.logo}>{site.name}</a>
         <div className={styles.actions}>
           <span className={styles.location}><time>{localTime}</time><span aria-hidden="true"> · </span>Pokhara, NP</span>
-          <label className={styles.language}>
+          <div className={styles.language}>
             <span className={styles.languageLabel}>Language</span>
-            <select value={language} onChange={(event) => setLanguage(event.target.value as typeof language)} aria-label="Choose language">
-              {languages.map(({ code, native }) => <option key={code} value={code}>{native}</option>)}
-            </select>
-          </label>
+            <Dropdown compact label="Choose language" value={language} onChange={value => setLanguage(value as typeof language)} options={languages.map(({ code, native }) => ({ value: code, label: native }))} />
+          </div>
           <button ref={buttonRef} type="button" className={styles.toggle} onClick={() => setOpen(!open)} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="primary-navigation">
             <span className={styles.hamburger} data-open={open} aria-hidden="true"><span /><span /></span>
           </button>

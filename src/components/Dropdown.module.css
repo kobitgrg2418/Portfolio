@@ -1,0 +1,12 @@
+.root { position: relative; width: 100%; font-size: 15px; }
+.trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 6px 0 12px; border: 0; border-bottom: 1px solid var(--grey-dark); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.trigger svg { flex-shrink: 0; opacity: .65; transition: transform .2s; }
+.trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.menu { position: absolute; top: calc(100% + 8px); left: 0; width: 100%; min-width: 170px; z-index: 60; padding: 6px; border: 1px solid #ffffff24; border-radius: 16px; background: #111113; color: var(--off-white); box-shadow: 0 16px 48px #0006; max-height: min(360px, 60vh); overflow-y: auto; overscroll-behavior: contain; }
+.option { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.option:hover, .option:focus-visible { background: #ffffff12; }
+.option[aria-checked="true"] { background: #c8223f22; color: #f5f5f7; }
+.option svg { color: var(--crimson-on-dark); flex-shrink: 0; }
+.root[data-compact="true"] { width: auto; font-size: 12px; }
+.root[data-compact="true"] .trigger { justify-content: center; padding: 8px 12px; border: 1px solid currentColor; border-radius: 999px; }
+.root[data-compact="true"] .menu { left: auto; right: 0; }
