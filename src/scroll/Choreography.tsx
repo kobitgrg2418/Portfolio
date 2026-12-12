@@ -145,10 +145,10 @@ export default function Choreography() {
       // Parallax: headline lines and cards drift at slightly different rates
       $<HTMLElement>('[data-parallax]').forEach((el) => {
         gsap.to(el, {
-          y: Number(el.dataset.parallax), ease: 'none',
+          y: () => window.innerWidth < 768 ? 0 : Number(el.dataset.parallax), ease: 'none',
           scrollTrigger: el.closest('#hero')
             ? { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
-            : { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+            : { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
         })
       })
 
