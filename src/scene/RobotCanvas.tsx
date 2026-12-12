@@ -195,7 +195,9 @@ export default function RobotCanvas() {
       yawS += (yawTarget - yawS) * a
       pivot.rotation.y = THREE.MathUtils.degToRad(yawS)
 
-      const waving = !!hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.65 && speedS < 0.12
+      const overHero = !!hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.5
+      canvas.dataset.hero = String(overHero)
+      const waving = overHero && speedS < 0.12
       canvas.dataset.gesture = pointing ? 'point' : walkSpeed > 0.035 ? 'walk' : waving ? 'wave' : 'idle'
       canvas.dataset.timeline = String(s.timelineActive)
       holder.updateMatrixWorld(true)
