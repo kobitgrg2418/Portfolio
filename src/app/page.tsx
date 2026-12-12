@@ -6,6 +6,7 @@ import Hero from '@/sections/Hero'
 import About from '@/sections/About'
 import Projects from '@/sections/Projects'
 import Timeline from '@/sections/Timeline'
+import Contact from '@/sections/Contact'
 import Footer from '@/sections/Footer'
 
 export default function Page() {
@@ -19,6 +20,7 @@ export default function Page() {
         <About />
         <Projects />
         <Timeline />
+        <Contact />
       </main>
       <Footer />
       <Choreography />

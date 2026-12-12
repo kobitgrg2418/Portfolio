@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { Project } from '@/content'
 import { robotState } from '@/scene/robotState'
 import styles from './ProjectCard.module.css'
@@ -58,7 +58,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           <ul className={styles.tags}>{project.tags.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
         {project.href && (
-          <a href={project.href} className={styles.link} aria-label={`Open ${project.title}`}><ArrowUpRight size={20} strokeWidth={1.5} /></a>
+          <a href={project.href} className={styles.link} aria-label={`Open ${project.title}`}><ArrowRight size={20} strokeWidth={1.5} /></a>
         )}
       </div>
     </motion.article>

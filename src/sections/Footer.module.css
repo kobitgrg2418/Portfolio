@@ -9,7 +9,7 @@
 .mail span { overflow-wrap: anywhere; }
 .mail svg { flex-shrink: 0; transition: transform .25s var(--ease); }
 .mail:hover { color: var(--crimson-on-dark); border-color: var(--crimson-on-dark); }
-.mail:hover svg { transform: translate(3px, -3px); }
+.mail:hover svg { transform: translateX(3px); }
 .details { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-top: 72px; padding: 40px 0; border-top: 1px solid var(--grey-dark); }
 .name { font-size: 22px; font-weight: 500; letter-spacing: -.035em; }
 .identity p { font-size: 14px; color: var(--muted-on-dark); line-height: 1.7; margin-top: 12px; }

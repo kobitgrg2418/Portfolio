@@ -10,7 +10,7 @@ export default function Timeline() {
           <p className={styles.eyebrow}>03 / Background</p>
           <h2 id="timeline-title">Studies<br />&amp; work.</h2>
           <p className={styles.intro}>My education and work experience.</p>
-          <p className={styles.range}>2024 &mdash; Present</p>
+          <p className={styles.range}>Feb 2025 &mdash; Present</p>
           <span className={styles.hint}>Scroll to follow <span aria-hidden="true">&darr;</span></span>
         </header>
         <div className={styles.journey}>

@@ -63,16 +63,16 @@ export type Project = {
   video: string; poster: string; href?: string
 }
 export const projects: Project[] = [
+  { slug: 'duluwa-art', title: 'Duluwa Art', blurb: 'A gallery and shop for Himalayan watercolour paintings, organized by series.', tags: ['Website', 'Gallery', 'Shop'], video: '/media/duluwa-art.mp4', poster: '/media/duluwa-art.jpg' },
   { slug: 'orhanza', title: 'Orhanza', blurb: 'A tailoring storefront with scroll animations and a clothing carousel.', tags: ['Next.js', 'Brand site', 'E-commerce UI'], video: '/media/orhanza.mp4', poster: '/media/orhanza.jpg' },
   { slug: 'routineos', title: 'RoutineOS', blurb: 'Personal dashboard for priorities, calendar, workload and weekly review.', tags: ['Dashboard', 'Productivity', 'UI design'], video: '/media/routineos.mp4', poster: '/media/routineos.jpg' },
   { slug: 'sajawat', title: 'Sajawat Interiors', blurb: 'A website for an interior design studio, featuring photographs of its work.', tags: ['Website', 'Interior design'], video: '/media/sajawat.mp4', poster: '/media/sajawat.jpg' },
   { slug: 'ghost-villa', title: "G'Host Villa", blurb: 'One-page site for a Sarangkot stay with rooms, menu and WhatsApp booking.', tags: ['Next.js', 'Hospitality', 'WhatsApp booking'], video: '/media/ghost-villa.mp4', poster: '/media/ghost-villa.jpg' },
-  { slug: 'duluwa-art', title: 'Duluwa Art', blurb: 'A gallery and shop for Himalayan watercolour paintings, organized by series.', tags: ['Website', 'Gallery', 'Shop'], video: '/media/duluwa-art.mp4', poster: '/media/duluwa-art.jpg' },
 ]
 
 export const timeline = [
-  { date: '2024 - Present', label: 'Studies', title: 'Bachelor of Information Technology', body: 'I study at Pokhara Informatics College, affiliated with London Metropolitan University.', note: 'Pokhara, Nepal', tags: ['BIT', 'Information Technology'] },
-  { date: 'Sep 22 - Present', label: 'Internship', title: 'Full Stack Developer Intern', body: 'I joined Everacy Tech as a full stack developer intern.', note: 'Everacy Tech', tags: ['Everacy Tech', 'Full Stack Development', 'Internship'] },
+  { date: 'Feb 2025 - Present', label: 'Studies', title: 'Bachelor of Information Technology', body: 'I study at Pokhara Informatics College, affiliated with London Metropolitan University.', note: 'Pokhara, Nepal', tags: ['BIT', 'Information Technology'] },
+  { date: 'Sep 22, 2026 - Present', label: 'Internship', title: 'Full Stack Developer Intern', body: 'I joined Everacy Tech as a full stack developer intern.', note: 'Everacy Tech', tags: ['Everacy Tech', 'Full Stack Development', 'Internship'] },
 ]
 
 export const socials = [

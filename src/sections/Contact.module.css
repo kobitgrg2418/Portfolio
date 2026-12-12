@@ -1,0 +1,206 @@
+.section {
+  position: relative;
+  background: var(--black);
+  color: var(--off-white);
+  padding: var(--pad-y) 0;
+  border-top: 1px solid #ffffff12;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr;
+  gap: clamp(48px, 8vw, 104px);
+  align-items: start;
+}
+
+.eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted-on-dark);
+}
+
+.heading h2 {
+  font-size: clamp(40px, 4.8vw, 64px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  margin: 24px 0 20px;
+}
+
+.heading h2 em {
+  font: inherit;
+  color: var(--crimson-on-dark);
+}
+
+.intro {
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted-on-dark);
+  margin-bottom: 32px;
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--off-white);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--grey-dark);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.mail svg {
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease);
+}
+
+.mail:hover {
+  color: var(--crimson-on-dark);
+  border-color: var(--crimson-on-dark);
+}
+
+.mail:hover svg {
+  transform: translateX(3px);
+}
+
+.form {
+  padding: clamp(24px, 3.5vw, 40px);
+  border: 1px solid #ffffff16;
+  border-radius: 24px;
+  background: #111113;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--off-white);
+  margin-bottom: 18px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--grey-dark);
+  border-radius: 12px;
+  background: #0a0a0c;
+  color: var(--off-white);
+  padding: 13px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: border-color 0.25s var(--ease);
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 136px;
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+  color: var(--grey);
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: var(--crimson-on-dark);
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted-on-dark);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--off-white);
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.submit svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.submit:hover {
+  background: var(--crimson-on-dark);
+  color: var(--white);
+}
+
+.submit:hover svg {
+  transform: translateX(3px);
+}
+
+.status {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted-on-dark);
+}
+
+.status a {
+  text-decoration: underline;
+  color: var(--off-white);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail,
+  .mail svg,
+  .form input,
+  .form textarea,
+  .submit,
+  .submit svg {
+    transition: none;
+  }
+}

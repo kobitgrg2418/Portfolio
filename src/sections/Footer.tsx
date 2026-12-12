@@ -1,11 +1,10 @@
 ﻿'use client'
 import type { MouseEvent } from 'react'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUp } from 'lucide-react'
 import { site, socials } from '@/content'
 import Reveal from '@/components/Reveal'
 import { useLenis } from '@/scroll/SmoothScrollProvider'
 import styles from './Footer.module.css'
-import ContactCloud from '@/components/ContactCloud'
 
 export default function Footer() {
   const lenis = useLenis()
@@ -23,14 +22,14 @@ export default function Footer() {
   }
 
   return (
-    <footer id="contact" className={styles.footer} aria-labelledby="contact-title">
+    <footer className={styles.footer} aria-labelledby="contact-title">
       <div className={styles.inner}>
         <Reveal>
           <p className={styles.eyebrow}>04 / Get in touch</p>
           <h2 id="contact-title" className={styles.title}>Have a project<br /><em>in mind?</em></h2>
           <p className={styles.intro}>Email me with what you need, your timeline, and any references.</p>
           <a className={styles.mail} href={`mailto:${site.email}`}>
-            <span>{site.email}</span><ArrowUpRight size={24} strokeWidth={1.5} aria-hidden="true" />
+            <span>{site.email}</span><ArrowRight size={24} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </Reveal>
 
@@ -54,7 +53,7 @@ export default function Footer() {
               {socials.map((social) => (
                 <li key={social.name}>
                   <a href={social.href} target="_blank" rel="noopener noreferrer">
-                    {social.name}<ArrowUpRight size={15} aria-hidden="true" /><span className="sr"> (opens in a new tab)</span>
+                    {social.name}<ArrowRight size={15} aria-hidden="true" /><span className="sr"> (opens in a new tab)</span>
                   </a>
                 </li>
               ))}
@@ -66,7 +65,6 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <a href="#hero" onClick={go('hero')} className={styles.top}>Back to top<ArrowUp size={16} aria-hidden="true" /></a>
         </div>
-        <ContactCloud />
       </div>
     </footer>
   )
