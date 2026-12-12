@@ -1,17 +1,19 @@
 ﻿'use client'
 import { timeline } from '@/content'
 import styles from './Timeline.module.css'
+import { useLanguage } from '@/i18n/LanguageProvider'
 
 export default function Timeline() {
+  const { t, language } = useLanguage()
   return (
     <section id="timeline" className={styles.section} aria-labelledby="timeline-title">
       <div className={styles.inner}>
         <header className={styles.heading}>
-          <p className={styles.eyebrow}>03 / Background</p>
-          <h2 id="timeline-title">Studies<br />&amp; work.</h2>
-          <p className={styles.intro}>My education and work experience.</p>
+          <p className={styles.eyebrow}>{t.timeline.eyebrow}</p>
+          <h2 id="timeline-title">{t.timeline.title}</h2>
+          <p className={styles.intro}>{t.timeline.intro}</p>
           <p className={styles.range}>Feb 2025 &mdash; Present</p>
-          <span className={styles.hint}>Scroll to follow <span aria-hidden="true">&darr;</span></span>
+          <span className={styles.hint}>{t.timeline.hint} <span aria-hidden="true">&darr;</span></span>
         </header>
         <div className={styles.journey}>
           <div className={styles.line} data-timeline-line aria-hidden="true"><span data-timeline-fill /></div>

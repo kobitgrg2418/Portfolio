@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import SmoothScrollProvider from '@/scroll/SmoothScrollProvider'
+import { LanguageProvider } from '@/i18n/LanguageProvider'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 
@@ -16,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable}>
       <body>
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <LanguageProvider><SmoothScrollProvider>{children}</SmoothScrollProvider></LanguageProvider>
       </body>
     </html>
   )

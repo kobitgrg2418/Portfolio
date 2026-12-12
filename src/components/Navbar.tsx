@@ -3,9 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 import { site } from '@/content'
 import { useLenis } from '@/scroll/SmoothScrollProvider'
 import styles from './Navbar.module.css'
+import { languages, useLanguage } from '@/i18n/LanguageProvider'
 
 export default function Navbar() {
   const lenis = useLenis()
+  const { language, setLanguage, t } = useLanguage()
   const [open, setOpen] = useState(false)
   const [overHero, setOverHero] = useState(true)
   const [active, setActive] = useState<string | null>(null)
@@ -89,6 +91,12 @@ export default function Navbar() {
         <a href="#hero" onClick={go('top')} className={styles.logo}>{site.name}</a>
         <div className={styles.actions}>
           <span className={styles.location}><time>{localTime}</time><span aria-hidden="true"> · </span>Pokhara, NP</span>
+          <label className={styles.language}>
+            <span className={styles.languageLabel}>Language</span>
+            <select value={language} onChange={(event) => setLanguage(event.target.value as typeof language)} aria-label="Choose language">
+              {languages.map(({ code, native }) => <option key={code} value={code}>{native}</option>)}
+            </select>
+          </label>
           <button ref={buttonRef} type="button" className={styles.toggle} onClick={() => setOpen(!open)} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="primary-navigation">
             <span className={styles.hamburger} data-open={open} aria-hidden="true"><span /><span /></span>
           </button>
@@ -96,9 +104,9 @@ export default function Navbar() {
       </div>
       <nav id="primary-navigation" className={styles.panel} aria-label="Primary" hidden={!open}>
         <ul className={styles.links}>
-          {site.nav.map(({ id, label }) => (
+          {site.nav.map(({ id }, index) => (
             <li key={id}>
-              <a href={`#${id}`} onClick={go(id)} aria-current={active === id ? 'location' : undefined}>{label}</a>
+              <a href={`#${id}`} onClick={go(id)} aria-current={active === id ? 'location' : undefined}>{t.nav[index]}</a>
             </li>
           ))}
         </ul>

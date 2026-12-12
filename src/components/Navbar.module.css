@@ -3,8 +3,13 @@
 .progress { position: absolute; inset: 0 0 auto; height: 2px; background: var(--crimson); transform: scaleX(0); transform-origin: left; }
 .inner { max-width: 1800px; margin: 0 auto; min-height: 64px; padding: 10px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .logo { font-size: 19px; font-weight: 500; letter-spacing: -.04em; color: inherit; }
-.actions { display: flex; align-items: center; gap: 24px; }
+.actions { display: flex; align-items: center; gap: 20px; }
 .location { font-size: 14px; }
+.language { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.languageLabel { color: inherit; opacity: .66; }
+.language select { appearance: none; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; padding: 7px 12px; font: inherit; text-align: center; text-align-last: center; cursor: pointer; }
+.language option { background: #111; color: #fff; }
+.language select:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
 .toggle { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 999px; background: #111; color: white; font-size: 16px; font-weight: 600; cursor: pointer; transition: background .2s; }
 .toggle:hover { background: #333; }
 :global(html[data-theme="dark"]) .toggle { box-shadow: 0 0 0 1px #555; }
@@ -17,7 +22,7 @@
 .links { list-style: none; padding: 0; margin: 0; }
 .links a { display: block; padding: 14px 18px; border-radius: 12px; font-size: 24px; letter-spacing: -.035em; transition: background .2s; }
 .links a:hover, .links a[aria-current] { background: #292929; }
-@media (max-width: 600px) { .inner { min-height: 60px; } .logo { font-size: 18px; } .location { display: none; } .toggle { width: 40px; height: 40px; } }
+@media (max-width: 600px) { .inner { min-height: 60px; } .logo { font-size: 18px; } .location, .languageLabel { display: none; } .actions { gap: 10px; } .toggle { width: 40px; height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .hamburger span { transition: none; } }
 
 .nav[data-hero="true"] { background: var(--hero-bg, #fff); color: #1d1d1f; backdrop-filter: none; -webkit-backdrop-filter: none; }

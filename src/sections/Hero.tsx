@@ -4,6 +4,7 @@ import { site } from '@/content'
 import { useSceneStatus } from '@/scene/sceneStatus'
 import { useLenis } from '@/scroll/SmoothScrollProvider'
 import styles from './Hero.module.css'
+import { useLanguage } from '@/i18n/LanguageProvider'
 
 const container: Variants = { hide: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }
 const item: Variants = {
@@ -12,6 +13,7 @@ const item: Variants = {
 }
 
 export default function Hero() {
+  const { t } = useLanguage()
   const { ready } = useSceneStatus()
   const lenis = useLenis()
   const toProjects = (e: React.MouseEvent) => {
@@ -37,17 +39,17 @@ export default function Hero() {
             {site.tagline && <p>{site.tagline}</p>}
           </motion.div>
           <motion.div variants={item} className={styles.blockBottom}>
-            <p className={styles.line2}>{site.roleLine}</p>
-            <a href="#projects" onClick={toProjects} className={styles.pill}>View projects</a>
+            <p className={styles.line2}>{t.hero.roleLine}</p>
+            <a href="#projects" onClick={toProjects} className={styles.pill}>{t.hero.projects}</a>
           </motion.div>
         </div>
       </motion.div>
       <div className={styles.roles}>
-        <span>Full Stack Developer</span>
-        <span>Artist</span>
+        <span>{t.hero.roles[0]}</span>
+        <span>{t.hero.roles[1]}</span>
       </div>
       <div className={styles.cue}>
-        <span className="eyebrow">Scroll</span>
+        <span className="eyebrow">{t.hero.scroll}</span>
         <div className={styles.cueLine}><div className={styles.cueFill} data-hero-progress /></div>
       </div>
     </section>
